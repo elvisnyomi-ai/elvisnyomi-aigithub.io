@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DJ NEEMPRO - Music, Videos & More</title>
+    <meta name="description" content="Download and stream the latest music, videos, and lyrics from DJ NEEMPRO. Ugandan music, gospel, dancehall, afrobeat and more.">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #00ff88;
+            --secondary: #0066ff;
+            --dark: #0a0e27;
+            --darker: #050811;
+            --light: #ffffff;
+            --gray: #8892b0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, var(--darker) 0%, var(--dark) 100%);
+            color: var(--light);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        header {
+            background: rgba(10, 14, 39, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1.5rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(0, 255, 136, 0.1);
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+        }
+
+        nav {
+            display: flex;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: var(--gray);
+            text-decoration: none;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        nav a:hover, nav a.active {
+            color: var(--primary);
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: width 0.3s;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        .search-container {
+            max-width: 1400px;
+            margin: 3rem auto;
+            padding: 0 2rem;
+        }
+
+        .search-bar {
+            display: flex;
+            gap: 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 0.5rem;
+            border-radius: 50px;
+            border: 1px solid rgba(0, 255, 136, 0.2);
+        }
+
+        .search-bar input {
+            flex: 1;
+            background: transparent;
+            border: none;
+            padding: 1rem 1.5rem;
+            color: var(--light);
+            font-size: 1rem;
+            outline: none;
+        }
+
+        .search-bar input::placeholder {
+            color: var(--gray);
+        }
+
+        .search-bar button {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            color: var(--dark);
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .search-bar button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 20px rgba(0, 255, 136, 0.5);
+        }
+
+        main {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .section-title::before {
+            content: '';
+            width: 4px;
+            height: 40px;
+            background: linear-gradient(180deg, var(--primary), var(--secondary));
+            border-radius: 2px;
+        }
+
+        .music-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .music-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: all 0.3s;
+            border: 1px solid rgba(0, 255, 136, 0.1);
+            cursor: pointer;
+        }
+
+        .music-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 255, 136, 0.2);
+            border-color: var(--primary);
+        }
+
+        .music-card img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+
+        .music-card:hover img {
+            transform: scale(1.1);
+        }
+
+        .music-info {
+            padding: 1.5rem;
+        }
+
+        .music-title {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: var(--light);
+        }
+
+        .music-artist {
+            color: var(--gray);
+            margin-bottom: 0.5rem;
+        }
+
+        .music-genre {
+            display: inline-block;
+            background: rgba(0, 255, 136, 0.1);
+            color: var(--primary);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            margin-bottom: 1rem;
+        }
+
+        .music-actions {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 0.8rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: var(--dark);
+        }
+
+        .btn-primary:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(0, 255, 136, 0.4);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--light);
+            border: 1px solid rgba(0, 255, 136, 0.3);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .player-container {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(10, 14, 39, 0.98);
+            backdrop-filter: blur(20px);
+            padding: 1.5rem 2rem;
+            border-top: 1px solid rgba(0, 255, 136, 0.2);
+            transform: translateY(100%);
+            transition: transform 0.3s;
+            z-index: 1000;
+        }
+
+        .player-container.active {
+            transform: translateY(0);
+        }
+
+        .player-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .player-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            min-width: 300px;
+        }
+
+        .player-img {
+            width: 60px;
+            height: 60px;
+            border-radius: 8px;
+            object-fit: cover;
+        }
+
+        .player-controls {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .controls-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+        }
+
+        .control-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            color: var(--light);
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .control-btn:hover {
+            background: var(--primary);
+            color: var(--dark);
+        }
+
+        .control-btn.play {
+            background: var(--primary);
+            color: var(--dark);
+            width: 55px;
+            height: 55px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 3px;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .progress {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            border-radius: 3px;
+            width: 0%;
+            transition: width 0.1s;
+        }
+
+        .categories {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 4rem;
+        }
+
+        .category-btn {
+            padding: 1rem 2rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(0, 255, 136, 0.2);
+            border-radius: 50px;
+            color: var(--gray);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .category-btn:hover, .category-btn.active {
+            background: var(--primary);
+            color: var(--dark);
+            border-color: var(--primary);
+        }
+
+        footer {
+            background: var(--darker);
+            padding: 3rem 2rem;
+            margin-top: 4rem;
+            border-top: 1px solid rgba(0, 255, 136, 0.1);
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .social-links a {
+            color: var(--gray);
+            font-size: 1.5rem;
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            color: var(--primary);
+            transform: scale(1.2);
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                display: none;
+            }
+
+            .music-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .player-content {
+                flex-direction: column;
+            }
+
+            .player-info {
+                min-width: 100%;
+            }
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 4rem 2rem;
+            color: var(--gray);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <div class="logo" onclick="showAll()">DJ NEEMPRO</div>
+            <nav>
+                <a href="#" class="active" onclick="showAll()">Home</a>
+                <a href="#" onclick="filterBySection('trending')">Trending</a>
+                <a href="#" onclick="filterBySection('latest')">Latest</a>
+                <a href="#" onclick="showCategories()">Categories</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="search-container">
+        <div class="search-bar">
+            <input type="text" id="searchInput" placeholder="Search for music, artists, genres..." onkeyup="handleSearch(event)">
+            <button onclick="searchMusic()">Search</button>
+        </div>
+    </div>
+
+    <main id="mainContent">
+        <section id="categoriesSection" style="display: none;">
+            <h2 class="section-title">Categories</h2>
+            <div class="categories">
+                <button class="category-btn" onclick="filterByGenre('all')">All</button>
+                <button class="category-btn" onclick="filterByGenre('Afrobeat')">Afrobeat</button>
+                <button class="category-btn" onclick="filterByGenre('Dancehall')">Dancehall</button>
+                <button class="category-btn" onclick="filterByGenre('Gospel')">Gospel</button>
+                <button class="category-btn" onclick="filterByGenre('Ugandan Music')">Ugandan Music</button>
+            </div>
+        </section>
+
+        <section id="trendingSection">
+            <h2 class="section-title">🔥 Trending Now</h2>
+            <div class="music-grid" id="trendingGrid"></div>
+        </section>
+
+        <section id="latestSection">
+            <h2 class="section-title">🎵 Latest Releases</h2>
+            <div class="music-grid" id="latestGrid"></div>
+        </section>
+    </main>
+
+    <div class="player-container" id="playerContainer">
+        <div class="player-content">
+            <div class="player-info">
+                <img src="https://placehold.co/60x60" alt="Now Playing" class="player-img" id="playerImg">
+                <div>
+                    <div class="music-title" id="playerTitle">Select a song</div>
+                    <div class="music-artist" id="playerArtist">Artist</div>
+                </div>
+            </div>
+            <div class="player-controls">
+                <div class="controls-buttons">
+                    <button class="control-btn" onclick="previousTrack()">⏮</button>
+                    <button class="control-btn play" onclick="togglePlay()" id="playBtn">▶</button>
+                    <button class="control-btn" onclick="nextTrack()">⏭</button>
+                </div>
+                <div class="progress-bar" onclick="seekTo(event)">
+                    <div class="progress" id="progress"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <p>&copy; 2024 DJ NEEMPRO. All rights reserved.</p>
+            <div class="social-links">
+                <a href="#" title="Facebook">📘</a>
+                <a href="#" title="Twitter">🐦</a>
+                <a href="#" title="Instagram">📷</a>
+                <a href="#" title="YouTube">▶️</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const musicData = [
+            {id: 1, title: "Sunset Vibes", artist: "Kenzo K", genre: "Afrobeat", section: "trending", img: "https://placehold.co/280x280/ff6b6b/ffffff?text=Sunset+Vibes"},
+            {id: 2, title: "Dance Revolution", artist: "Sheebah Q", genre: "Dancehall", section: "trending", img: "https://placehold.co/280x280/4ecdc4/ffffff?text=Dance+Revolution"},
+            {id: 3, "title": "Praise Glory", artist: "Pastor Wilson", genre: "Gospel", section: "latest", img: "https://placehold.co/280x280/95e1d3/ffffff?text=Praise+Glory"},
+            {id: 4, title: "Kampala Nights", artist: "Bebe Cool", genre: "Ugandan Music", section: "latest", img: "https://placehold.co/280x280/f38181/ffffff?text=Kampala+Nights"},
+            {id: 5, title: "Summer Heat", artist: "Chameleone J", genre: "Afrobeat", section: "trending", img: "https://placehold.co/280x280/aa96da/ffffff?text=Summer+Heat"},
+            {id: 6, title: "Island Flow", artist: "Radio Mowzey", genre: "Dancehall", section: "latest", img: "https://placehold.co/280x280/fcbad3/ffffff?text=Island+Flow"},
+            {id: 7, title: "Heaven Sent", artist: "Judith Babirye", genre: "Gospel", section: "trending", img: "https://placehold.co/280x280/ffffd2/ffffff?text=Heaven+Sent"},
+            {id: 8, title: "Nkola Byonna", artist: "Rema N", genre: "Ugandan Music", section: "latest", img: "https://placehold.co/280x280/a8e6cf/ffffff?text=Nkola+Byonna"}
+        ];
+
+        let currentTrack = null;
+        let isPlaying = false;
+        let currentFilter = 'all';
+        let currentSection = 'all';
+
+        function renderMusic(data, containerId) {
+            const container = document.getElementById(containerId);
+            container.innerHTML = data.map(song => `
+                <div class="music-card" onclick="playSong(${song.id})">
+                    <img src="${song.img}" alt="${song.title}">
+                    <div class="music-info">
+                        <h3 class="music-title">${song.title}</h3>
+                        <p class="music-artist">${song.artist}</p>
+                        <span class="music-genre">${song.genre}</span>
+                        <div class="music-actions">
+                            <button class="btn btn-primary" onclick="event.stopPropagation(); playSong(${song.id})">▶ Play</button>
+                            <button class="btn btn-secondary" onclick="event.stopPropagation(); downloadSong(${song.id})">⬇ Download</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function init() {
+            const trending = musicData.filter(s => s.section === 'trending');
+            const latest = musicData.filter(s => s.section === 'latest');
+            renderMusic(trending, 'trendingGrid');
+            renderMusic(latest, 'latestGrid');
+        }
+
+        function playSong(id) {
+            currentTrack = musicData.find(s => s.id === id);
+            if (currentTrack) {
+                document.getElementById('playerImg').src = currentTrack.img;
+                document.getElementById('playerTitle').textContent = currentTrack.title;
+                document.getElementById('playerArtist').textContent = currentTrack.artist;
+                document.getElementById('playerContainer').classList.add('active');
+                isPlaying = true;
+                document.getElementById('playBtn').textContent = '⏸';
+                simulateProgress();
+            }
+        }
+
+        function togglePlay() {
+            if (!currentTrack) return;
+            isPlaying = !isPlaying;
+            document.getElementById('playBtn').textContent = isPlaying ? '⏸' : '▶';
+        }
+
+        function previousTrack() {
+            if (!currentTrack) return;
+            const idx = musicData.findIndex(s => s.id === currentTrack.id);
+            const prev = idx > 0 ? musicData[idx - 1] : musicData[musicData.length - 1];
+            playSong(prev.id);
+        }
+
+        function nextTrack() {
+            if (!currentTrack) return;
+            const idx = musicData.findIndex(s => s.id === currentTrack.id);
+            const next = idx < musicData.length - 1 ? musicData[idx + 1] : musicData[0];
+            playSong(next.id);
+        }
+
+        function simulateProgress() {
+            let progress = 0;
+            const interval = setInterval(() => {
+                if (!isPlaying) return;
+                progress += 0.5;
+                document.getElementById('progress').style.width = progress + '%';
+                if (progress >= 100) {
+                    clearInterval(interval);
+                    nextTrack();
+                }
+            }, 100);
+        }
+
+        function seekTo(e) {
+            const bar = e.currentTarget;
+            const percent = (e.offsetX / bar.offsetWidth) * 100;
+            document.getElementById('progress').style.width = percent + '%';
+        }
+
+        function downloadSong(id) {
+            const song = musicData.find(s => s.id === id);
+            alert(`Downloading: ${song.title} by ${song.artist}`);
+        }
+
+        function searchMusic() {
+            const query = document.getElementById('searchInput').value.toLowerCase();
+            if (!query) {
+                showAll();
+                return;
+            }
+            const results = musicData.filter(s => 
+                s.title.toLowerCase().includes(query) ||
+                s.artist.toLowerCase().includes(query) ||
+                s.genre.toLowerCase().includes(query)
+            );
+            displaySearchResults(results);
+        }
+
+        function handleSearch(e) {
+            if (e.key === 'Enter') {
+                searchMusic();
+            }
+        }
+
+        function displaySearchResults(results) {
+            document.getElementById('trendingSection').style.display = 'none';
+            document.getElementById('latestSection').style.display = 'none';
+            document.getElementById('categoriesSection').style.display = 'none';
+            
+            let content = '<section><h2 class="section-title">Search Results</h2>';
+            if (results.length > 0) {
+                content += '<div class="music-grid" id="searchGrid"></div></section>';
+                document.getElementById('mainContent').innerHTML = content;
+                renderMusic(results, 'searchGrid');
+            } else {
+                content += '<div class="no-results">No results found. Try different keywords.</div></section>';
+                document.getElementById('mainContent').innerHTML = content;
+            }
+        }
+
+        function showAll() {
+            location.reload();
+        }
+
+        function filterBySection(section) {
+            if (section === 'trending') {
+                document.getElementById('trendingSection').style.display = 'block';
+                document.getElementById('latestSection').style.display = 'none';
+            } else if (section === 'latest') {
+                document.getElementById('trendingSection').style.display = 'none';
+                document.getElementById('latestSection').style.display = 'block';
+            }
+            document.getElementById('categoriesSection').style.display = 'none';
+        }
+
+        function showCategories() {
+            document.getElementById('categoriesSection').style.display = 'block';
+            document.getElementById('trendingSection').style.display = 'block';
+            document.getElementById('latestSection').style.display = 'block';
+        }
+
+        function filterByGenre(genre) {
+            document.querySelectorAll('.category-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            if (genre === 'all') {
+                init();
+                return;
+            }
+            
+            const filtered = musicData.filter(s => s.genre === genre);
+            const trending = filtered.filter(s => s.section === 'trending');
+            const latest = filtered.filter(s => s.section === 'latest');
+            
+            renderMusic(trending.length > 0 ? trending : [], 'trendingGrid');
+            renderMusic(latest.length > 0 ? latest : [], 'latestGrid');
+        }
+
+        init();
+    </script>
+</body>
+</html>
